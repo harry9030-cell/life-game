@@ -1,0 +1,16 @@
+{
+  "name": "LIFE GAME",
+  "short_name": "LIFE GAME",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f4f5",
+  "theme_color": "#f4f5f6",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
