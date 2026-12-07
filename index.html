@@ -135,7 +135,20 @@ function renderTimer(){
  $('pause').disabled=!s||!s.running;$('finish').disabled=!s;
  $('subject').disabled=!!s&&s.running;
 }
-function tick(){renderTimer();if(data.session&&data.session.date===todayKey())render();}
+function tick(){
+  renderTimer();
+
+  if(data.session && data.session.date === todayKey()){
+    let secs = data.records
+      .filter(r => r.date === todayKey())
+      .reduce((sum, r) => sum + r.seconds, 0);
+
+    secs += elapsed();
+
+    $('todaytime').textContent =
+      `${Math.floor(secs/60)}分`;
+  }
+}
 function begin(){const now=Date.now();if(!data.session){data.session={date:todayKey(),subject:$('subject').value,elapsed:0,segmentStart:now,running:true,segments:[]}}else{data.session.segmentStart=now;data.session.running=true}save();renderTimer()}
 $('start').onclick=begin;
 $('pause').onclick=()=>{if(!data.session)return;data.session.elapsed=elapsed();data.session.running=false;save();renderTimer();render()};
